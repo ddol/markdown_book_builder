@@ -15,10 +15,41 @@ The generated book project is intentionally boring:
 ## Install For Development
 
 ```sh
-python3 -m pip install -e .
+python3.11 -m pip install -e .
 ```
 
-The package has no runtime Python dependencies. System build tools are still required for real PDF output: Pandoc, `latexmk`, `xelatex`, `biber`, and `makeindex`.
+The package has no runtime Python dependencies. It requires Python 3.11 or newer. System build tools are still required for real PDF output: Pandoc, `latexmk`, `xelatex`, `biber`, and `makeindex`.
+
+## Fresh Clone To PDF
+
+These commands install the external publishing toolchain on macOS, install the package, and build the included road-safety example PDF:
+
+```sh
+git clone <repo-url> markdown_book_builder
+cd markdown_book_builder
+brew install pandoc
+brew install --cask mactex
+python3.11 -m pip install -e .
+cd examples/road-safety
+make check-deps
+make pdf
+```
+
+The built PDF should appear at:
+
+```text
+examples/road-safety/dist/road-safety-signals.pdf
+```
+
+On Ubuntu/Debian, install the external tools first:
+
+```sh
+sudo apt-get update
+sudo apt-get install -y pandoc latexmk texlive-xetex texlive-latex-extra texlive-bibtex-extra biber
+python3.11 -m pip install -e .
+```
+
+Some distributions provide `makeindex` through TeX Live packages rather than a package named `makeindex`.
 
 ## Create A Book
 
@@ -32,7 +63,7 @@ make pdf
 The same commands can be run without the console script:
 
 ```sh
-python3 -m markdown_book_builder init my-book
+python3.11 -m markdown_book_builder init my-book
 ```
 
 ## CLI Commands
@@ -67,5 +98,5 @@ Edit `book.yaml` to control chapter order and output settings. Edit `metadata.ya
 ## Tests
 
 ```sh
-python3 -m unittest
+python3.11 -m unittest
 ```
