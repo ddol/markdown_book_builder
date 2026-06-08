@@ -1,0 +1,3 @@
+*.pyc
+src/markdown_book_builder/__pycache__/*
+src/markdown_book_builder.egg-info/*
