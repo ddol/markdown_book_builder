@@ -1,0 +1,20 @@
+title: "Road Safety Signals"
+author: "Markdown Book Builder Example"
+output_name: "road-safety-signals"
+engine: "xelatex"
+index_tool: "makeindex"
+chapters:
+  - slug: "01-risk-landscape"
+    title: "The Road Risk Landscape"
+    path: "content/chapters/01-risk-landscape.md"
+  - slug: "02-speed-and-design"
+    title: "Speed, Streets, and Design"
+    path: "content/chapters/02-speed-and-design.md"
+  - slug: "03-data-and-interventions"
+    title: "Data-Led Interventions"
+    path: "content/chapters/03-data-and-interventions.md"
+backmatter:
+  - slug: "plates"
+    title: "Graph Plates"
+    path: "content/backmatter/plates.md"
+
