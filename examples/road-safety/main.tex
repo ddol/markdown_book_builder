@@ -2,7 +2,11 @@
 
 \usepackage{fontspec}
 \usepackage{graphicx}
+\usepackage{longtable}
 \usepackage{booktabs}
+\usepackage{array}
+\usepackage{calc}
+\usepackage{caption}
 \usepackage{microtype}
 \usepackage{csquotes}
 \usepackage{makeidx}
@@ -13,6 +17,9 @@
 \addbibresource{references.bib}
 \graphicspath{{figures/}{diagrams/}}
 \makeindex
+\newcounter{none}
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 
 \title{Road Safety Signals}
 \author{Markdown Book Builder Example}
@@ -35,4 +42,3 @@
 \printindex
 
 \end{document}
-
