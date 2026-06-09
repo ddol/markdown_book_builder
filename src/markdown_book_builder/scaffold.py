@@ -96,6 +96,11 @@ def main_tex(title: str, author: str) -> str:
 
 \usepackage{{fontspec}}
 \usepackage{{graphicx}}
+\usepackage{{longtable}}
+\usepackage{{booktabs}}
+\usepackage{{array}}
+\usepackage{{calc}}
+\usepackage{{caption}}
 \usepackage{{microtype}}
 \usepackage{{csquotes}}
 \usepackage{{makeidx}}
@@ -106,6 +111,9 @@ def main_tex(title: str, author: str) -> str:
 \addbibresource{{references.bib}}
 \graphicspath{{{{figures/}}{{diagrams/}}}}
 \makeindex
+\newcounter{{none}}
+\providecommand{{\tightlist}}{{%
+  \setlength{{\itemsep}}{{0pt}}\setlength{{\parskip}}{{0pt}}}}
 
 \title{{{latex_escape(title)}}}
 \author{{{latex_escape(author)}}}

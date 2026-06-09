@@ -19,6 +19,7 @@ class ScaffoldTests(unittest.TestCase):
             self.assertTrue((root / "content" / "chapters" / "sample-chapter.md").exists())
             self.assertTrue((root / "figures" / "sample-placeholder.png").exists())
             self.assertEqual((root / "figures" / "sample-placeholder.png").read_bytes()[:8], b"\x89PNG\r\n\x1a\n")
+            self.assertIn(r"\newcounter{none}", (root / "main.tex").read_text(encoding="utf-8"))
 
     def test_cli_init(self):
         with tempfile.TemporaryDirectory() as tmp:
